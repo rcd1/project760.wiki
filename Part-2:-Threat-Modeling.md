@@ -1,0 +1,45 @@
+In this section, you will identify potential threats to your chosen
+system by applying multiple threat modeling techniques. The goal is to
+explore how attackers might compromise your system, and how defensive
+measures could mitigate these threats.
+
+Step 1. Attack Tree (AT)
+***
+- Construct a plain attack tree showing how an attacker could achieve
+one of their main goals (e.g., "Gain unauthorized access to system data").
+Requirements for your tree:
+- Use "difficult" and "trivial" as leaf node values
+(to represent effort or feasibility).
+- Include at least three "AND" nodes in your tree.
+- The tree should show branching logic (AND/OR) for combining attacks.
+- Present the attack tree diagram clearly using the tool:
+http://satoss.uni.lu/members/piotr/adtool/
+
+Step 2. Attack-Defense Tree (ADT)
+***
+- Transform your attack tree into an Attack-Defense Tree (ADT).
+- Use the ADTool software (requires Java; download from):
+http://satoss.uni.lu/members/piotr/adtool/
+Requirements for your ADT:
+- Include at least 4 defensive measures
+- Include at least 2 counter-attacks on defenses
+- Show the defenses as countermeasures linked to
+the attack nodes in your tree.
+- Write the propositional logic formula that corresponds
+to the Attack-Defense Tree.
+
+Step 3. Data Flow Diagram (DFD) and STRIDE
+***
+- Create a Data Flow Diagram (DFD) in Microsoft Threat Modeling Tool.
+- Link: https://aka.ms/threatmodelingtool
+- Apply STRIDE analysis to your DFD:
+- Click on View -> Analysis View.
+- Identify at least two possible threats for each STRIDE category
+(Spoofing, Tampering, Repudiation, Information Disclosure,
+Denial of Service, Elevation of Privilege).
+- For each threat identified, propose at least one realistic
+mitigation strategy.
+- Write a description of the mitigation strategy in the justification
+field, and mark the threat status as "Mitigated".
+- Export your threat model (File -> Save as).
+- Export a threat model report (Reports -> Create Full Report).
