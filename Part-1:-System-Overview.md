@@ -44,14 +44,14 @@ NFR-02 | The system shall deny access to protected resources unless the requesti
 NFR-03 | The system shall restrict patrons to accessing their own account information and active loans.
 NFR-04 | The system shall restrict librarian access to patron information necessary for authorized library operations.
 NFR-05 | The system shall store account passwords using a suitable salted password-hashing algorithm.
-NFR-06 | The system shall protected authenticated communications using TLS.
+NFR-06 | The system shall protect authenticated communications using TLS.
 NFR-07 | The system shall record security relevant account changes, including the acting user, affected account, timestamp, and operation performed.
 NFR-08 | The system shall return catalog search results within 2 seconds for at least 95% of requests under normal operating conditions.
 NFR-09 | The system shall maintain consistent inventory and loan records if a checkout or return operation fails.
-NFR-10 | The system shall achieve 99% monthly availability, excluding schedule maintenance.
+NFR-10 | The system shall achieve 99% monthly availability, excluding scheduled maintenance.
 NFR-11 | The system shall perform daily backups of library records and support restoration following data loss.
 NFR-12 | The public catalog shall provide clear search results, book details, and availability information.
-NFR-13 | The system shall allow users to navigate the public catalog using a keyboard and mouse.
+NFR-13 | The system shall allow users to navigate the public catalog using a keyboard without requiring a mouse.
 
 
 
