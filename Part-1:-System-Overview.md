@@ -17,14 +17,42 @@ You may use UML diagrams (e.g., use case diagram).
 
 ***
 Identify and list system requirements:
-1. Functional Requirements
-  * Specific features or behaviors the system must have.
-  * Example: "The system shall allow users to search the catalog
-by title, author, or keyword."
-2. Non-Functional Requirements
-  * Qualities or constraints such as performance, reliability,
-scalability, security, usability, and compliance.
-  * Example: "The system shall enforce password complexity
-requirements."
+| # | Functional Requirement |
+| --- | --- |
+FR-01 | The system shall allow users to search for books by title, author, ISBN, or keyword.
+FR-02 | The system shall display the availability of physical book copies.
+FR-03 | The system shall allow authorized librarians to checkout available copies to patrons.
+FR-04 | The system shall allow authorized librarians to record returned copies.
+FR-05 | The system shall allow authorized librarians to add, update, and remove catalog records.
+FR-06 | The system shall allow authorized librarians to register new patrons.
+FR-07 | The system shall assign a unique identifier to each patron account.
+FR-08 | The system shall allow registered patrons, librarians, and administrators to authenticate using their assigned credentials.
+FR-09 | The system shall allow authenticated patrons to view their own account information and active loans.
+FR-10 | The system shall allow authorized librarians and administrators to deactivate patron accounts.
+FR-11 | The system shall allow authorized librarians and administrators to reactivate inactive patron accounts.
+FR-12 | The system shall allow users to view public catalog details, including title, author, ISBN, and available copies.
+FR-13 | The system shall allow authorized librarians to update patron contact information after verifying the patron’s identity.
+FR-14 | The system shall allow authorized librarians to search and view patron records necessary for circulation.
+FR-15 | The system shall allow authorized librarians to register and update individual physical book copies.
+FR-16 | The system shall allow authorized administrators to create, deactivate, and manage librarian accounts and role assignments.
+FR-17 | The system shall record the checkout date, due date, and return date associated with each loan.
+
+| # | Nonfunctional Requirement |
+| --- | --- |
+NFR-01 | The system shall enforce role-based access control for all protected operations.
+NFR-02 | The system shall deny access to protected resources unless the requesting user has explicit authorization.
+NFR-03 | The system shall restrict patrons to accessing their own account information and active loans.
+NFR-04 | The system shall restrict librarian access to patron information necessary for authorized library operations.
+NFR-05 | The system shall store account passwords using a suitable salted password-hashing algorithm.
+NFR-06 | The system shall protected authenticated communications using TLS.
+NFR-07 | The system shall record security relevant account changes, including the acting user, affected account, timestamp, and operation performed.
+NFR-08 | The system shall return catalog search results within 2 seconds for at least 95% of requests under normal operating conditions.
+NFR-09 | The system shall maintain consistent inventory and loan records if a checkout or return operation fails.
+NFR-10 | The system shall achieve 99% monthly availability, excluding schedule maintenance.
+NFR-11 | The system shall perform daily backups of library records and support restoration following data loss.
+NFR-12 | The public catalog shall provide clear search results, book details, and availability information.
+NFR-13 | The system shall allow users to navigate the public catalog using a keyboard and mouse.
+
+
 
  
