@@ -9,7 +9,9 @@ The system follows the principles of least privilege and role-based access contr
 ***
 Draw a diagram of the major system components and interactions.
 You may use UML diagrams (e.g., use case diagram).
-[my stupid canva](https://canva.link/2phvjllpj4noxxk)
+
+[my stupid canva that i love](https://canva.link/2phvjllpj4noxxk)
+
 <img width="400" height="600" alt="Library Management System" src="https://github.com/user-attachments/assets/90d2b6cd-d00c-463c-8d5e-c72f6aa1e540" />
 <img width="400" height="600" alt="The Major Components" src="https://github.com/user-attachments/assets/29d007a6-f160-446f-be22-73aef769598d" />
 
