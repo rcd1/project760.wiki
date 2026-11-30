@@ -14,6 +14,7 @@ Requirements for your tree:
 - The tree should show branching logic (AND/OR) for combining attacks.
 - Present the attack tree diagram clearly using the tool:
 http://satoss.uni.lu/members/piotr/adtool/
+<img width="1960" height="448" alt="RD_AT_P2" src="https://github.com/user-attachments/assets/ebeb44bd-e597-445e-89f1-bf8549ea6951" />
 
 Step 2. Attack-Defense Tree (ADT)
 ***
@@ -27,6 +28,8 @@ Requirements for your ADT:
 the attack nodes in your tree.
 - Write the propositional logic formula that corresponds
 to the Attack-Defense Tree.
+<img width="1400" height="450" alt="RD_ADT_P2" src="https://github.com/user-attachments/assets/2e8be5a0-3f5b-42ee-989c-6278bc8f9c25" />
+
 
 Step 3. Data Flow Diagram (DFD) and STRIDE
 ***
