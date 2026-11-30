@@ -30,7 +30,28 @@ the attack nodes in your tree.
 to the Attack-Defense Tree.
 <img width="1400" height="450" alt="RD_ADT_P2" src="https://github.com/user-attachments/assets/2e8be5a0-3f5b-42ee-989c-6278bc8f9c25" />
 
+Propositional Formula:
 
+| Symbol | Node |
+| --- | --- |
+ L1, L2 | Obtain library credentials; successfully authenticate
+ P1, P2 | Reach patron-record operation; exploit missing authorization
+ D1, D2 | Obtain database access; retrieve protected records
+ M | Multifactor authentication
+ O | Server-side ownership verification
+ R | Database access restrictions
+ E | Encryption of patron data
+ S | Compromise authenticated session
+ K | Compromise encryption key 
+
+**Path 1: The Libarian Account**  
+    $$L = L1 \land (L2 \land \lnot(M \land \lnot S))$$  
+**Path 2: The Patron Account**  
+    $$P = P1 \land (P2 \land \lnot O)$$  
+**Path 3: The Database**  
+    $$D = (D1 \land \lnot R) \land (D2 \land \lnot (E \land \lnot K))$$  
+**From the Root**  
+    $$G = L \lor P \lor D$$     
 Step 3. Data Flow Diagram (DFD) and STRIDE
 ***
 - Create a Data Flow Diagram (DFD) in Microsoft Threat Modeling Tool.
