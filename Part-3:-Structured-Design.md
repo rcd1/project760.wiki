@@ -112,8 +112,57 @@ class LibrarianInterface {
 ```
 > See how much cleaner it is here? The interface will know about the CirculationService, and it's expected that the module handling circulation can handle checking out a book for a librarian. It is okay to delegate tasks and let others handle it however they choose to. Trust them!    
 4. Separation of Interface and Implementation    
+#### Bad Design!!!
 ```
+class CatalogService {
+    private MySQLCatalogStorage storage =
+        new MySQLCatalogStorage();
+
+    void addBook(Book book) {
+        storage.saveBook(book);
+    }
+
+    Book findBook(int bookId) {
+        return storage.getBook(bookId);
+    }
+}
 ```
+> Forcing the storage to by MySQL, are ya? What if I wanted PostgreSQL instead, or if I needed to test the catalog without connecting to the database?    
+#### Bettererer Design
+```
+interface CatalogStorage {
+    void saveBook(Book book);
+    Book getBook(int bookId);
+}
+
+class MySQLCatalogStorage implements CatalogStorage {
+    public void saveBook(Book book) {
+        // Store book in MySQL
+    }
+
+    public Book getBook(int bookId) {
+        // Retrieve book from MySQL
+        return null; // Placeholder
+    }
+}
+
+class CatalogService {
+    private final CatalogStorage storage;
+
+    CatalogService(CatalogStorage storage) {
+        this.storage = storage;
+    }
+
+    void addBook(Book book) {
+        storage.saveBook(book);
+    }
+
+    Book findBook(int bookId) {
+        return storage.getBook(bookId);
+    }
+}
+```
+> Now we can decide to use MySQL as the backend, or something else. We just need to reimplement the interface in another class and add the kind of storage we want in the constructor of the catalog service!     
 5. Encapsulation and Information Hiding    
 ```
 ```
