@@ -59,7 +59,7 @@ class AccountServiceBadAndNotVeryGood {
 > AccountService shouldn't have an auditlog function, it doesn't match the account-based functions it has.    
 > If other modules want to log something, will they need to use AccountService or implement their own? Maintaining the auditing functions like this will take forever.   
 > We can create an interface and then create classes that implement the interface in whatever way we need.
-#### Better Design
+#### Betterer Design
 ```
 interface AuditLogger {
     void writeAuditLog(String message);
@@ -102,7 +102,7 @@ class LibrarianInterface {
 }
 ```
 > Why should the librarian interface have to understand exactly how the database would handle its transactions? It just wants to checkout a book, give the database what it needs and let *it* deal with its own paperwork.    
-#### Betterer Design
+#### Bettererer Design
 ```
 class LibrarianInterface {
     void checkoutBook(int patronId, int copyId) {
@@ -128,7 +128,7 @@ class CatalogService {
 }
 ```
 > Forcing the storage to by MySQL, are ya? What if I wanted PostgreSQL instead, or if I needed to test the catalog without connecting to the database?    
-#### Bettererer Design
+#### Betterererer Design
 ```
 interface CatalogStorage {
     void saveBook(Book book);
@@ -182,7 +182,7 @@ class CirculationService {
 }
 ```
 > Other classes can change the available boolean directly? Anyone can make that copy available then... what's the point of reserving it then? Give the BookCopy some control!
-#### Betterererer Design
+#### Bettererererer Design
 ```
 class BookCopy {
     private final int copyId;
@@ -236,7 +236,7 @@ class CatalogService {
 }
 ```
 > Is this all the Catalog can do? What if a patron wants to find a book? or if a librarian wants to update an existing entry in the catalog? Why is it they are expected to find a book in the catalog *and also* remove a copy of it? Those are separate verbs... return to atomic instructions (but there are times to not get so granular, looking at you `malloc`...)
-#### Bettererererer Design
+#### Betterererererer Design
 ```
 class CatalogService {
     void addBook(Book book) {/* ... */}
