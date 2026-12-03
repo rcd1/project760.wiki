@@ -235,7 +235,29 @@ class CatalogService {
     }
 }
 ```
+> Is this all the Catalog can do? What if a patron wants to find a book? or if a librarian wants to update an existing entry in the catalog? Why is it they are expected to find a book in the catalog *and also* remove a copy of it? Those are separate verbs... return to atomic instructions (but there are times to not get so granular, looking at you `malloc`...)
+#### Bettererererer Design
+```
+class CatalogService {
+    void addBook(Book book) {/* ... */}
 
+    Book findBook(int bookId) {/* ... */}
+
+    void updateBook(Book book) {/* ... */}
+
+    void removeBook(int bookId) {/* ... */}
+
+    void addCopy(int bookId, BookCopy copy) {/* ... */}
+
+    void removeCopy(int copyId) {/* ... */}
+
+    List<Book> searchCatalog(String query) {/* ... */}
+
+    List<BookCopy> getCopies(int bookId) {/* ... */}
+}
+```
+> Now the caller can create their own special procedures using some combination of the basic operations available to them in the CatalogService. 
+   
 For each of the 6 principles, submit:
 - A "bad design" (example of what NOT to do)
 - A "good design" (your improved approach)
