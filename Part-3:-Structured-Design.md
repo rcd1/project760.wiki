@@ -163,11 +163,77 @@ class CatalogService {
 }
 ```
 > Now we can decide to use MySQL as the backend, or something else. We just need to reimplement the interface in another class and add the kind of storage we want in the constructor of the catalog service!     
-5. Encapsulation and Information Hiding    
+5. Encapsulation and Information Hiding
+#### Bad Design!!!!    
 ```
+class BookCopy {
+    public int copyId;
+    public boolean available = true;
+}
+
+class CirculationService {
+    void checkoutBook(BookCopy copy) {
+        copy.available = false;
+    }
+
+    void returnBook(BookCopy copy) {
+        copy.available = true;
+    }
+}
 ```
-6. Sufficiency, Completeness, and Primitiveness    
+> Other classes can change the available boolean directly? Anyone can make that copy available then... what's the point of reserving it then? Give the BookCopy some control!
+#### Betterererer Design
 ```
+class BookCopy {
+    private final int copyId;
+    private boolean available = true;
+
+    BookCopy(int copyId) {
+        this.copyId = copyId;
+    }
+
+    public int getCopyId() {
+        return copyId;
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    public void checkout() {
+        if (!available) {
+            throw new IllegalStateException(
+                "Book is already checked out!"
+            );
+        }
+        available = false;
+    }
+
+    public void returnBook() {
+        if (available) {
+            throw new IllegalStateException(
+                "Book is not checked out!"
+            );
+        }
+        available = true;
+    }
+}
+```
+> Now the BookCopy clearly defines when it is and isnt available (on checkout and on return). And now we can give accessors to other classes instead of them accessing the variables directly, otherwise they could modify the variable however they want. But out checkout and return methods will modify availability so that it follows the state of the BookCopy rather than the convenience of the other classes.      
+6. Sufficiency, Completeness, and Primitiveness   
+#### Bad Design!!!! 
+```
+class CatalogService {
+    void addBookAndCopy(Book book, BookCopy copy) {
+        // Create catalog entry
+        // Register physical copy
+    }
+
+    void findBookAndRemoveCopy(int bookId, int copyId) {
+        // Find catalog entry
+        // Remove physical copy
+    }
+}
 ```
 
 For each of the 6 principles, submit:
