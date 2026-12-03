@@ -67,7 +67,9 @@ mitigation strategy.
 - Write a description of the mitigation strategy in the justification
 field, and mark the threat status as "Mitigated".
 - Export your threat model (File -> Save as).
-- Export a threat model report (Reports -> Create Full Report).  
-## Here is the report! It'll also be available in the files 👍
-[Part2_STRIDE.htm](https://github.com/user-attachments/files/35828873/Part2_STRIDE.htm)
+- Export a threat model report (Reports -> Create Full Report).
+     
+## Here is the report! It'll also be available in the files 👍    
+  
+[STRIDE Report!](https://github.com/user-attachments/files/35828873/Part2_STRIDE.htm)
 
