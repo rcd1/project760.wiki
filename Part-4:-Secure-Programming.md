@@ -4,11 +4,11 @@
 
 | STRIDE ID | Weakness |
 | --- | --- |
-| 4 | Weak Audit Data Protection |
-| 5 | Weak Credential Storage |
-| 6 | Excessive Resource Consumption |
-| 9 | Weak Resource Access Control |
-| 10 | Remote Code Execution |
+| 4 | [Weak Audit Data Protection](https://github.com/rcd1/project760/wiki/Part-4:-Secure-Programming#4-weak-audit-data-protection) |
+| 5 | [Weak Credential Storage](https://github.com/rcd1/project760/wiki/Part-4:-Secure-Programming#5-weak-credential-storage) |
+| 6 | [Excessive Resource Consumption](https://github.com/rcd1/project760/wiki/Part-4:-Secure-Programming#6-excessive-resource-consumption) |
+| 9 | [Weak Resource Access Control](https://github.com/rcd1/project760/wiki/Part-4:-Secure-Programming#9-weak-resource-access-control) |
+| 10 | [Remote Code Execution](https://github.com/rcd1/project760/wiki/Part-4:-Secure-Programming#10-remote-code-execution) |
 
 2. Calculate CWSS Score
 - For each weakness, calculate a CWSS score.
