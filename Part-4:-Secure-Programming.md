@@ -14,6 +14,90 @@
 - For each weakness, calculate a CWSS score.
 - Consider Base Finding, Attack Surface, and Environmental factors.
 - Use the following link to get the full formulas and examples: [the link](https://cwe.mitre.org/cwss/cwss_v1.0.1.html)
+### #4: Weak Audit Data Protection
+#### Base Finding: 80 / 100
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| TI | High (H) | 0.9 | Confidential patron records could be exposed. |
+| AP | Regular User (RU) | 0.7 | Can gain access to another user's protected information. |
+| AL | Application (A) | 1.0 | Privileges can be acquired within the application. |
+| IC | None (N) | 1.0 | Assume ownership verification is absent. |
+| FC | Unknown (UK) | 0.5 | Weakness has not been verified as present yet. |
+#### Attack Surface 0.83 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| RP | Regular User (RU) | 0.7 | Requires an existing patron account. |
+| RL | Application (A) | 1.0 | Requires privileges in the application. |
+| AV | Internet | 1.0 | Accessible through the patron web interface. |
+| AS | Moderate | 0.8 | Assume ordinary password-based patron authentication. |
+| IN | None (N) | 1.0 | No other user is needed. |
+| SC | Unknown (UK) | 0.5 | Haven't established which configurations contain the weakness. |
+#### Environmental 0.35 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| BI | High (H) | 0.9 | Violates patron privacy and library's confidentiality requirement. |
+| DI | Unknown (UK) | 0.5 | No implementation to evaluate discoverability. |
+| EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
+| EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
+| P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
+#### Total: 23.2 / 100
+***
+### #5: Weak Credential Storage
+#### Base Finding: 80 / 100
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| TI | High (H) | 0.9 | Confidential patron records could be exposed. |
+| AP | Regular User (RU) | 0.7 | Can gain access to another user's protected information. |
+| AL | Application (A) | 1.0 | Privileges can be acquired within the application. |
+| IC | None (N) | 1.0 | Assume ownership verification is absent. |
+| FC | Unknown (UK) | 0.5 | Weakness has not been verified as present yet. |
+#### Attack Surface 0.83 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| RP | Regular User (RU) | 0.7 | Requires an existing patron account. |
+| RL | Application (A) | 1.0 | Requires privileges in the application. |
+| AV | Internet | 1.0 | Accessible through the patron web interface. |
+| AS | Moderate | 0.8 | Assume ordinary password-based patron authentication. |
+| IN | None (N) | 1.0 | No other user is needed. |
+| SC | Unknown (UK) | 0.5 | Haven't established which configurations contain the weakness. |
+#### Environmental 0.35 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| BI | High (H) | 0.9 | Violates patron privacy and library's confidentiality requirement. |
+| DI | Unknown (UK) | 0.5 | No implementation to evaluate discoverability. |
+| EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
+| EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
+| P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
+#### Total: 23.2 / 100
+***
+### #6: Excessive Resource Consumption:
+#### Base Finding:  / 100
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| TI | High (H) | 0.9 | Confidential patron records could be exposed. |
+| AP | Regular User (RU) | 0.7 | Can gain access to another user's protected information. |
+| AL | Application (A) | 1.0 | Privileges can be acquired within the application. |
+| IC | None (N) | 1.0 | Assume ownership verification is absent. |
+| FC | Unknown (UK) | 0.5 | Weakness has not been verified as present yet. |
+#### Attack Surface 0.83 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| RP | Regular User (RU) | 0.7 | Requires an existing patron account. |
+| RL | Application (A) | 1.0 | Requires privileges in the application. |
+| AV | Internet | 1.0 | Accessible through the patron web interface. |
+| AS | Moderate | 0.8 | Assume ordinary password-based patron authentication. |
+| IN | None (N) | 1.0 | No other user is needed. |
+| SC | Unknown (UK) | 0.5 | Haven't established which configurations contain the weakness. |
+#### Environmental 0.35 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| BI | High (H) | 0.9 | Violates patron privacy and library's confidentiality requirement. |
+| DI | Unknown (UK) | 0.5 | No implementation to evaluate discoverability. |
+| EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
+| EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
+| P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
+#### Total: 23.2 / 100
+***
 ### #9: Weak Resource Access Control:
 #### Base Finding: 80 / 100
 | Metric | Value | Weight | Reasoning |
@@ -41,6 +125,7 @@
 | EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
 #### Total: 23.2 / 100
+***
 ### #10: Remote Code Execution:
 #### Base Finding: 86 / 100
 | Metric | Value | Weight | Reasoning |
