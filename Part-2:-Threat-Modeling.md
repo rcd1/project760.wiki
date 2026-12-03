@@ -55,6 +55,7 @@ Propositional Formula:
 Step 3. Data Flow Diagram (DFD) and STRIDE
 ***
 - Create a Data Flow Diagram (DFD) in Microsoft Threat Modeling Tool.
+<img width="1220" height="560" alt="RD_DFD" src="https://github.com/user-attachments/assets/52450a28-120d-4f4e-ad7b-766a2d9d3da2" />
 - Link: https://aka.ms/threatmodelingtool
 - Apply STRIDE analysis to your DFD:
 - Click on View -> Analysis View.
@@ -66,4 +67,7 @@ mitigation strategy.
 - Write a description of the mitigation strategy in the justification
 field, and mark the threat status as "Mitigated".
 - Export your threat model (File -> Save as).
-- Export a threat model report (Reports -> Create Full Report).
+- Export a threat model report (Reports -> Create Full Report).  
+## Here is the report! It'll also be available in the files 👍
+[Part2_STRIDE.htm](https://github.com/user-attachments/files/35828873/Part2_STRIDE.htm)
+
