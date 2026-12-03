@@ -92,8 +92,25 @@ class AccountService {
 3. Abstraction: The separation of concerns between the developer and the user. Who needs to know the algorithms and who needs to know the buttons?    
 #### Bad Design!!
 ```
-
+class LibrarianInterface {
+    void checkoutBook(int patronId, int copyId) {
+        database.beginTransaction();
+        database.insertLoan(patronId, copyId);
+        database.updateCopyAvailability(copyId, false);
+        database.commitTransaction();
+    }
+}
 ```
+> Why should the librarian interface have to understand exactly how the database would handle its transactions? It just wants to checkout a book, give the database what it needs and let *it* deal with its own paperwork.    
+#### Betterer Design
+```
+class LibrarianInterface {
+    void checkoutBook(int patronId, int copyId) {
+        circulationService.checkoutBook(patronId, copyId);
+    }
+}
+```
+> See how much cleaner it is here? The interface will know about the CirculationService, and it's expected that the module handling circulation can handle checking out a book for a librarian. It is okay to delegate tasks and let others handle it however they choose to. Trust them!    
 4. Separation of Interface and Implementation    
 ```
 ```
