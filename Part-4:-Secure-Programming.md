@@ -13,7 +13,34 @@
 2. Calculate CWSS Score
 - For each weakness, calculate a CWSS score.
 - Consider Base Finding, Attack Surface, and Environmental factors.
-- Use the following link to get the full formulas and examples: https://cwe.mitre.org/cwss/cwss_v1.0.1.html
+- Use the following link to get the full formulas and examples: [the link](https://cwe.mitre.org/cwss/cwss_v1.0.1.html)
+### #10: Remote Code Execution:
+#### Base Finding: 86 / 100
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| TI | Critical (C) | 1.0 | Could gain control over the application. |
+| AP | Partially Privileged (P) | 0.9 | Gains the privileges of the application service account. |
+| AL | System (S) | 0.9 | Executes the code at the host operating system layer. (No containers ;-;) |
+| IC | None (N) | 1.0 | Assume no effective internal mitigation present. |
+| FC | Unknown (UK) | 0.5 | Hasn't been implemented yet... |
+#### Attack Surface 1 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| RP | None (N) | 1.0 | Public catalog requires no account. |
+| RL | Application (A) | 1.0 | The vulnerable functionality is part of the application. |
+| AV | Internet | 1.0 | The application is accessible through a browser |
+| AS | None (N) | 1.0 | Assumed the vulnerable operation is public. |
+| IN | None (N) | 1.0 | No other user is needed |
+| SC | Unknown (UK) | 0.5 | Haven't established which configurations contain the weakness. |
+#### Environmental 0.375 / 1
+| Metric | Value | Weight | Reasoning |
+| --- | --- | --- | --- |
+| BI | Critical (C) | 1.0 | Could interrupt the library's core operations! |
+| DI | Unknown (UK) | 0.5 | No implementation to evaluate discoverability. |
+| EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
+| EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
+| P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
+#### Total: 32.3 / 100
 3. Rank Weaknesses
 - Order your weaknesses by CWSS score (highest risk first).
 
