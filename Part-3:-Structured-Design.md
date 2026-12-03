@@ -1,16 +1,108 @@
 In this section, you will apply structured design principles
 to your chosen system. Use the examples from lecture as models.
 You must provide example code snippets using your favorite language.
-The examples at the end of the slides are written in Java.
+The examples at the end of the slides are written in Java.    
+[My favoritest reference powerpoint slides](https://github.com/user-attachments/files/35833062/ITEC760_Lecture4_Structured_Design.1.pptx)   
+
 
 Principles to Cover:
 ***
-1. Decomposition and Modularization
-2. Coupling and Cohesion
-3. Abstraction
-4. Separation of Interface and Implementation
-5. Encapsulation and Information Hiding
-6. Sufficiency, Completeness, and Primitiveness
+1. Decomposition and Modularization: Dividing the system into many classes because it's nice 👍
+#### Bad Design    
+```
+class LibrarySystemStupidAndBad {
+    void authenticateUser() {/* ... */}
+    void searchCatalog() {/* ... */}
+    void checkoutBook() {/* ... */}
+    void returnBook() {/* ... */}
+    void registerPatron() {/* ... */}
+    void deactivatePatron() {/* ... */}
+}
+```
+> Way too many responsibilities!! We can have more than one class.
+#### Better Design
+```
+class CatalogService {
+    void searchCatalog() {/* ... */}
+}
+
+class CirculationService {
+    void checkoutBook() {/* ... */}
+    void returnBook() {/* ... *}
+}
+
+class AccountService {
+    void registerPatron() {/* ... */}
+    void deactivatePatron() {/* ... */}
+}
+/* and so forth and so on... */
+```
+> Dividing our system into modules makes each of them easier to understand and maintain!
+It'll be faster to repair when we can tell exactly which module has failed, and it can help us hide the implementation from the other modules. Who knows why things may need to be updated or replaced...    
+2. Coupling and Cohesion: How much do modules rely on each other, and how much inside of the modules is relevant to each other?    
+#### Bad Design!
+```
+class AccountServiceBadAndNotVeryGood {
+    void registerPatron(Patron patron) {
+        // Register the patron
+    }
+
+    void deactivatePatron(int patronId) {
+        // Deactivate the account
+    }
+
+    void writeAuditLog(String message) {
+        // Open a log file and write to it
+    }
+}
+```
+> AccountService shouldn't have an auditlog function, it doesn't match the account-based functions it has.    
+> If other modules want to log something, will they need to use AccountService or implement their own? Maintaining the auditing functions like this will take forever.   
+> We can create an interface and then create classes that implement the interface in whatever way we need.
+#### Better Design
+```
+interface AuditLogger {
+    void writeAuditLog(String message);
+}
+
+class FileAuditLogger implements AuditLogger {
+    public void writeAuditLog(String message) {
+        // Write to a log file
+    }
+}
+
+class AccountService {
+    private final AuditLogger logger;
+
+    AccountService(AuditLogger logger) {
+        this.logger = logger;
+    }
+
+    void registerPatron(Patron patron) {
+        // Register the patron
+        logger.writeAuditLog("Patron registered!");
+    }
+
+    void deactivatePatron(int patronId) {
+        // Deactivate the account
+        logger.writeAuditLog("Patron deactivated ;-;");
+    }
+}
+```
+3. Abstraction: The separation of concerns between the developer and the user. Who needs to know the algorithms and who needs to know the buttons?    
+#### Bad Design!!
+```
+
+```
+4. Separation of Interface and Implementation    
+```
+```
+5. Encapsulation and Information Hiding    
+```
+```
+6. Sufficiency, Completeness, and Primitiveness    
+```
+```
 
 For each of the 6 principles, submit:
 - A "bad design" (example of what NOT to do)
