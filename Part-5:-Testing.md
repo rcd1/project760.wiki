@@ -14,5 +14,5 @@ Use the splint tool to identify the vulnerabilities in your code. You must expla
 | <pre>bookcopy.c: (in function destroyBookCopy)<br/>bookcopy.c:44:10: Implicitly temp storage copy passed as only param:<br/>free (copy)<br/>Temp storage (associated with a formal parameter) is transferred to a<br/>non-temporary reference. The storage may be released or new aliases created.<br/>(Use -temptrans to inhibit warning)</pre>| Added a splint annotation so that ownership is correctly transferred /*only*/ |
 |<pre>bookcopy.c:23:5: Function exported but not used outside bookcopy:<br/>isAvailable<br/>A declaration is exported,but not used outside this module. Declaration can<br/>use static qualifier. (Use -exportlocal to inhibit warning)<br/>bookcopy.c:49:1: Definition of isAvailable | I want this function to be used in other modules, so I won't add the static modifier to get rid of this vulnerability. It's just upset the other modules aren't implemented... |
 
-Step 3. Fix your code such that it avoids the vulnerabilities.
+# Step 3. Fix your code such that it avoids the vulnerabilities.
 [View the not buggy code!](https://github.com/rcd1/project760/blob/main/bookcopy.c)
