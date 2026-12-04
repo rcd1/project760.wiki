@@ -15,6 +15,7 @@
 - Consider Base Finding, Attack Surface, and Environmental factors.
 - Use the following link to get the full formulas and examples: [the link](https://cwe.mitre.org/cwss/cwss_v1.0.1.html)
 ### #4: Weak Audit Data Protection
+#### Total: 16.4 / 100
 #### Base Finding: 72 / 100
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
@@ -40,9 +41,9 @@
 | EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
 | EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
-#### Total: 16.4 / 100
 ***
 ### #5: Weak Credential Storage
+#### Total: 22.2 / 100
 #### Base Finding: 84 / 100
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
@@ -68,9 +69,9 @@
 | EX | Unknown (UK) | 0.5 | Password strength or hashing implementation aren't specified |
 | EC | Unknown (UK) | 0.5 | External control hasn't been specified |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
-#### Total: 22.2 / 100
 ***
 ### #6: Excessive Resource Consumption:
+#### Total: 21.4 / 100
 #### Base Finding:  68/ 100
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
@@ -96,9 +97,9 @@
 | EX | Unknown (UK) | 0.5 | Actual server capacity and request costs are unspecified. |
 | EC | Unknown (UK) | 0.5 | External rate limiting and system protections hasn't been specified. |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
-#### Total: 21.4 / 100
 ***
 ### #9: Weak Resource Access Control:
+#### Total: 23.2 / 100
 #### Base Finding: 80 / 100
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
@@ -124,9 +125,9 @@
 | EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
 | EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
-#### Total: 23.2 / 100
 ***
 ### #10: Remote Code Execution:
+#### Total: 32.3 / 100
 #### Base Finding: 86 / 100
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
@@ -152,7 +153,6 @@
 | EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
 | EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
-#### Total: 32.3 / 100
 3. Rank Weaknesses
 - Order your weaknesses by CWSS score (highest risk first).
 
@@ -164,10 +164,20 @@
 | Rank | Weakness | Reasoning |
 | --- | --- | --- |
 | 1 | Remote Code Execution | Most potential to compromise the entire application! |
-| 2 | Weak Resource Access Control | The patron's sensitive info needs to be safe! |
-| 3 | Weak Credential Storage | The authentication mechanism would be meaningless! |
+| 2 | Weak Credential Storage | The authentication mechanism would be meaningless! |
+| 3 | Weak Resource Access Control | The patron's sensitive info needs to be safe! |
 | 4 | Excessive resource consumption | Library services could be made unavailable. Not good 👎 |
 | 5 | Weak Audit Data Protection | Accountability and Incident Investigation relies on this not being tampered with. |
 
 
 - Explain whether CWSS changed your prioritization.
+#### All the Scores Ranked
+| New Rank | Weakness | CWSS Score |
+| --- | --- | --- |
+| 1 | Remote Code Execution | 32.3 |
+| 2 | Weak Resource Access Control | 23.2 |
+| 3 | Weak Credential Storage | 22.2 |
+| 4 | Excessive Resource Consumption | 21.4 |
+| 5 | Weak Audit Data Protection | 16.4 |
+
+> I had assumed the greater concern would've been that the credentials weren't secure because they could then impersonate librarians or access protected patron accounts, but it seems the greater issue is that those are even possible. So yes, it would be better to strengthen access control so that a compromised set of credentials won't be the end. Because the human element is so unknown... before MFA is implemented, it could be trivial to phish a librarian's password!   
