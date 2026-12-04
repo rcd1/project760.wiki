@@ -1,3 +1,4 @@
+[if you just want to see the rankings.](https://github.com/rcd1/project760/wiki/Part-4:-Secure-Programming#all-the-scores-ranked)    
 1. Identify Weaknesses
 - Select 5 weaknesses from either the IEEE Top 10 or the STRIDE analysis of your system.
 [Going to use my STRIDE Analysis!](https://github.com/user-attachments/files/35839470/Part2_STRIDE.htm)
