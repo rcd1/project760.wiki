@@ -43,32 +43,32 @@
 #### Total: 16.4 / 100
 ***
 ### #5: Weak Credential Storage
-#### Base Finding: 80 / 100
+#### Base Finding: 84 / 100
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
-| TI | High (H) | 0.9 | Confidential patron records could be exposed. |
-| AP | Regular User (RU) | 0.7 | Can gain access to another user's protected information. |
+| TI | High (H) | 0.9 | Compromised passwords could expose protected accounts and patron information. |
+| AP | Partially Privileged (P) | 0.9 | Assume the attacker recovers a librarian's password and can impersonate that librarian. |
 | AL | Application (A) | 1.0 | Privileges can be acquired within the application. |
 | IC | None (N) | 1.0 | Assume ownership verification is absent. |
-| FC | Unknown (UK) | 0.5 | Weakness has not been verified as present yet. |
-#### Attack Surface 0.83 / 1
+| FC | Unknown (UK) | 0.5 | It is not known how educated our librarians are in keeping their credentials safe. |
+#### Attack Surface 0.755 / 1
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
-| RP | Regular User (RU) | 0.7 | Requires an existing patron account. |
-| RL | Application (A) | 1.0 | Requires privileges in the application. |
-| AV | Internet | 1.0 | Accessible through the patron web interface. |
-| AS | Moderate | 0.8 | Assume ordinary password-based patron authentication. |
-| IN | None (N) | 1.0 | No other user is needed. |
+| RP | Partially Privileged (P) | 0.6 | Requires access to stored credential records. |
+| RL | Application (A) | 1.0 | Assume database-level read privileges rather than OS access. |
+| AV | Intranet (R) | 0.8 | Assume the credential storage is reached through the internal data tier. |
+| AS | Unknown (UK) | 0.5 | Database authentication details are not specified. |
+| IN | None (N) | 1.0 | Password recovery does not require another user. |
 | SC | Unknown (UK) | 0.5 | Haven't established which configurations contain the weakness. |
 #### Environmental 0.35 / 1
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
-| BI | High (H) | 0.9 | Violates patron privacy and library's confidentiality requirement. |
-| DI | Unknown (UK) | 0.5 | No implementation to evaluate discoverability. |
-| EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
-| EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
+| BI | High (H) | 0.9 | Compromised accounts undermine authentication and patron confidentiality. |
+| DI | Unknown (UK) | 0.5 | Credential storage implementation isn't specified. |
+| EX | Unknown (UK) | 0.5 | Password strength or hashing implementation aren't specified |
+| EC | Unknown (UK) | 0.5 | External control hasn't been specified |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
-#### Total: 23.2 / 100
+#### Total: 22.2 / 100
 ***
 ### #6: Excessive Resource Consumption:
 #### Base Finding:  / 100
