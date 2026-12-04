@@ -3,8 +3,8 @@ Implement a module in your system using the C programming language.
 The module should contain at least 4 functions. 
 ## Module Implemented: `BookCopy`
 This is a small module that will support the `Catalog & Inventory` and `Circulation` Components!
-[View it in the Github!](https://github.com/rcd1/project760/blob/main/buggy_bookcopy.c)
-
+[View the buggy code!](https://github.com/rcd1/project760/blob/main/buggy_bookcopy.c)
+> Let the record state that these errors were the most annoying thing to format... I learned about `pre` html tags from the lab I teach! (Supposedly for preformatted, but github markdown can only do so much...
 # Step 2. Splint 
 Use the splint tool to identify the vulnerabilities in your code. You must explain each vulnerability.
 [The txt file~](https://github.com/rcd1/project760/blob/main/errors.txt)
@@ -15,4 +15,4 @@ Use the splint tool to identify the vulnerabilities in your code. You must expla
 |<pre>bookcopy.c:23:5: Function exported but not used outside bookcopy:<br/>isAvailable<br/>A declaration is exported,but not used outside this module. Declaration can<br/>use static qualifier. (Use -exportlocal to inhibit warning)<br/>bookcopy.c:49:1: Definition of isAvailable | I want this function to be used in other modules, so I won't add the static modifier to get rid of this vulnerability. It's just upset the other modules aren't implemented... |
 
 Step 3. Fix your code such that it avoids the vulnerabilities.
-[View it in the Github!](https://github.com/rcd1/project760/blob/main/bookcopy.c)
+[View the not buggy code!](https://github.com/rcd1/project760/blob/main/bookcopy.c)
