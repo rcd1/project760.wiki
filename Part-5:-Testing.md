@@ -3,7 +3,7 @@ Implement a module in your system using the C programming language.
 The module should contain at least 4 functions. 
 ## Module Implemented: `BookCopy`
 This is a small module that will support the `Catalog & Inventory` and `Circulation` Components!
-[View it in the Github!](https://github.com/rcd1/project760/blob/main/bookcopy.c)
+[View it in the Github!](https://github.com/rcd1/project760/blob/main/buggy_bookcopy.c)
 
 # Step 2. Splint 
 Use the splint tool to identify the vulnerabilities in your code. You must explain each vulnerability.
