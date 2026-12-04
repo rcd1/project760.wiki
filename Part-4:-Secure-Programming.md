@@ -71,32 +71,32 @@
 #### Total: 22.2 / 100
 ***
 ### #6: Excessive Resource Consumption:
-#### Base Finding:  / 100
+#### Base Finding:  68/ 100
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
-| TI | High (H) | 0.9 | Confidential patron records could be exposed. |
-| AP | Regular User (RU) | 0.7 | Can gain access to another user's protected information. |
-| AL | Application (A) | 1.0 | Privileges can be acquired within the application. |
-| IC | None (N) | 1.0 | Assume ownership verification is absent. |
+| TI | High (H) | 0.9 | Resource exhaustion could disrupt multiple library operations. |
+| AP | None (N) | 0.1 | The attacker gains no additional privileges. |
+| AL | Application (A) | 1.0 | The application is the affected layer. |
+| IC | None (N) | 1.0 | Assume effective resource consumption limits are absent. |
 | FC | Unknown (UK) | 0.5 | Weakness has not been verified as present yet. |
-#### Attack Surface 0.83 / 1
+#### Attack Surface 0.9 / 1
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
-| RP | Regular User (RU) | 0.7 | Requires an existing patron account. |
-| RL | Application (A) | 1.0 | Requires privileges in the application. |
-| AV | Internet | 1.0 | Accessible through the patron web interface. |
-| AS | Moderate | 0.8 | Assume ordinary password-based patron authentication. |
+| RP | None (N) | 1.0 | Public catalog access requires no privileges. |
+| RL | Application (A) | 1.0 | Requests target application functionality. |
+| AV | Internet | 1.0 | The public OPAC is accessible remotely. |
+| AS | None | 1.0 | Public search does not require authentication. |
 | IN | None (N) | 1.0 | No other user is needed. |
 | SC | Unknown (UK) | 0.5 | Haven't established which configurations contain the weakness. |
 #### Environmental 0.35 / 1
 | Metric | Value | Weight | Reasoning |
 | --- | --- | --- | --- |
-| BI | High (H) | 0.9 | Violates patron privacy and library's confidentiality requirement. |
-| DI | Unknown (UK) | 0.5 | No implementation to evaluate discoverability. |
-| EX | Unknown (UK) | 0.5 | No implementation weakness to evaluate. |
-| EC | Unknown (UK) | 0.5 | External control hasn't been considered fully. |
+| BI | High (H) | 0.9 | Unavailability culd prevent catalog searches, checkouts, and returns. |
+| DI | Unknown (UK) | 0.5 | Resource limitations have not been tested. |
+| EX | Unknown (UK) | 0.5 | Actual server capacity and request costs are unspecified. |
+| EC | Unknown (UK) | 0.5 | External rate limiting and system protections hasn't been specified. |
 | P | Unknown (UK) | 0.5 | Haven't assessed the prevalence of the weakness yet. |
-#### Total: 23.2 / 100
+#### Total: 21.4 / 100
 ***
 ### #9: Weak Resource Access Control:
 #### Base Finding: 80 / 100
